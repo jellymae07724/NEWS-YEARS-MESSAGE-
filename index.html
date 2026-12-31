@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, Baby ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(
+        circle at top,
+        #86CED1,
+        #24565B 85%
+    );
+    font-family: Georgia, serif;
+    color: #f4ffff;
+    text-align: center;
+    padding: 35px 15px;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(#ffffff 1px, transparent 1px),
+    radial-gradient(#d8ffff 1px, transparent 1px);
+    background-size: 45px 45px, 75px 75px;
+    animation: sparkle 4s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: .3; }
+    to { opacity: .9; }
+}
+
+h1 {
+    font-size: clamp(35px, 9vw, 55px);
+    font-style: italic;
+    color: #e1ffff;
+    text-shadow: 0 0 15px #aaf4f0;
+    margin: 20px 0;
+}
+
+.subtitle {
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: #d9ffff;
+    margin-bottom: 25px;
+}
+
+.card {
+    position: relative;
+    max-width: 440px;
+    margin: auto;
+    padding: 30px 23px;
+    background: #e5f7f4;
+    color: #31565a;
+    border-radius: 12px;
+    border: 2px solid #86CED1;
+    box-shadow: 0 0 25px #b8ffff55;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card h2 {
+    font-size: 25px;
+    color: #397b7e;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.card p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 17px;
+}
+
+.heart {
+    color: #69b9bd;
+    font-size: 22px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.3); }
+}
+
+button {
+    margin-top: 25px;
+    background: #b5e5e2;
+    color: #24565B;
+    padding: 13px 25px;
+    border: 1px solid #e1ffff;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+button:hover {
+    background: #e5f7f4;
+    transform: scale(1.05);
+}
+
+#surprise {
+    display: none;
+    margin-top: 25px;
+    color: #e5ffff;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.7;
+    animation: appear 1s ease;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #d9ffff;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    color: #baf5ef;
+    animation: floatUp 7s linear infinite;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="subtitle">
+✦ A NEW CHAPTER BEGINS ✦
+</div>
+
+<h1>
+Happy New Year,<br>
+Baby! ♡
+</h1>
+
+<div class="card">
+
+<h2>To My Special Person ♡</h2>
+
+<p>
+Another year begins, and sobrang thankful
+ako na dumating ka sa buhay ko.
+</p>
+
+<p>
+I wish you more happiness, good health,
+success, and blessings this year.
+Sana matupad lahat ng dreams mo
+at makamit mo lahat ng goals mo sa buhay.
+</p>
+
+<p>
+Sana mas marami pa tayong magandang
+memories na mabuo together, more laughter,
+and more happy moments.
+</p>
+
+<p>
+Thank you for being one of the best
+part of my life. Lagi akong nandito
+para suportahan ka sa lahat ng ginagawa mo.
+</p>
+
+<p>
+I hope this year will be kinder
+and more beautiful for both of us.
+</p>
+
+<div class="heart">
+♡ ♡ ♡
+</div>
+
+<h2>
+I love you so much, ASAWA KO 🫶🥰!
+</h2>
+
+</div>
+
+<button onclick="showSurprise()">
+Click it Babi 😚♡
+</button>
+
+<div id="surprise">
+You are one of my favorite blessings. <br>
+Here's to more memories with you! 🩵
+</div>
+
+<div class="footer">
+✧ CHEERS TO US ✧
+<br><br>
+WELCOME, 2027 ♡
+</div>
+
+<script>
+
+function showSurprise() {
+    const surprise = document.getElementById("surprise");
+
+    if (surprise.style.display === "block") {
+        surprise.style.display = "none";
+    } else {
+        surprise.style.display = "block";
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating";
+    heart.innerHTML = "♡";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
